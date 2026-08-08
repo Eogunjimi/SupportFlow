@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adeleke Micheal Ogunjimi — CV</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { --ink:#11110f; --paper:#faf7f0; --soft:#e8e4da; --muted:#62615c; --acid:#b5ff44; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#d9d7d0; color:var(--ink); font-family:Manrope,Arial,sans-serif; }
+    .sheet { width:210mm; min-height:297mm; margin:20px auto; padding:12mm 12mm 10mm; background:var(--paper); box-shadow:0 12px 40px #0002; position:relative; overflow:hidden; }
+    .top { display:grid; grid-template-columns:66px 1.18fr .82fr; column-gap:14px; align-items:start; }
+    .name { font-family:'Barlow Condensed',Impact,sans-serif; font-size:42px; line-height:.87; font-weight:900; letter-spacing:.01em; writing-mode:vertical-rl; transform:rotate(180deg); padding-top:1px; }
+    .portrait-wrap { position:relative; }
+    .portrait { width:100%; height:164px; display:block; object-fit:cover; object-position:center 28%; filter:grayscale(100%) contrast(1.07); background:#d0cec7; }
+    .portrait-fallback { height:164px; display:flex; align-items:flex-end; padding:14px; background:#d0cec7; font-family:'Barlow Condensed'; font-weight:800; font-size:35px; }
+    .portrait-wrap .portrait + .portrait-fallback { display:none; }
+    .portrait-wrap .portrait[src=""] { display:none; }
+    .portrait-wrap .portrait[src=""] + .portrait-fallback { display:flex; }
+    .hello { padding-left:3px; }
+    .arrow { font-size:63px; font-weight:400; line-height:.65; margin:0 0 13px 4px; }
+    .hello h1 { font-family:'Barlow Condensed',Impact,sans-serif; font-size:54px; line-height:.78; letter-spacing:-1.2px; margin:0; font-weight:900; }
+    .hello .roles { font:500 9px/1.5 'DM Mono',monospace; letter-spacing:.02em; margin:12px 0 0; text-transform:uppercase; }
+    .contact { background:var(--ink); color:#fff; margin:8px 0 14px; min-height:31px; padding:7px 11px; display:flex; align-items:center; gap:12px; font:500 8.2px/1.35 'DM Mono',monospace; flex-wrap:wrap; }
+    .contact strong { font-family:'Barlow Condensed'; font-size:15px; letter-spacing:.04em; }
+    .intro { display:grid; grid-template-columns:66px 1.18fr .82fr; gap:14px; border-bottom:1px solid var(--ink); padding-bottom:13px; }
+    .intro-label, .section-title { font-family:'Barlow Condensed'; font-weight:800; text-transform:uppercase; letter-spacing:.02em; }
+    .intro-label { font-size:17px; line-height:.9; }
+    .intro p { grid-column:2 / 4; font-size:9px; line-height:1.6; margin:0; max-width:100%; }
+    .main { display:grid; grid-template-columns:1.1fr .9fr; gap:19px; padding-top:15px; }
+    .section { margin-bottom:17px; }
+    .section-title { font-size:21px; line-height:.9; margin:0 0 8px; }
+    .job { padding:0 0 11px; margin-bottom:10px; border-bottom:1px solid #c8c5bc; }
+    .job:last-child { border-bottom:0; }
+    .job-head { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:baseline; }
+    .job h3 { margin:0; font-size:10px; line-height:1.25; font-weight:800; text-transform:uppercase; }
+    .job time { font:500 8px 'DM Mono',monospace; white-space:nowrap; }
+    .company { margin:2px 0 5px; color:var(--muted); font-size:8.4px; font-weight:700; }
+    ul { padding:0; margin:0; list-style:none; }
+    .job li { position:relative; padding-left:8px; font-size:7.5px; line-height:1.42; margin:1.5px 0; }
+    .job li:before { content:'•'; position:absolute; left:0; }
+    .education-item { margin:0 0 10px; }
+    .education-item h3 { margin:0; font-size:9.4px; text-transform:uppercase; font-weight:800; }
+    .education-item p { margin:2px 0 0; font-size:8px; color:var(--muted); font-weight:600; }
+    .pills { display:flex; flex-wrap:wrap; gap:4px; }
+    .pill { border:1px solid var(--ink); border-radius:30px; padding:3px 7px 2px; font-size:7px; font-weight:700; line-height:1.05; }
+    .pill.dark { background:var(--ink); color:white; }
+    .skill-group { margin:0 0 10px; }
+    .skill-group h3 { font:700 8px 'DM Mono',monospace; text-transform:uppercase; margin:0 0 4px; color:var(--muted); }
+    .strengths { display:grid; grid-template-columns:1fr 1fr; gap:3px 10px; }
+    .strengths div { font-size:7.5px; padding-left:8px; position:relative; line-height:1.35; }
+    .strengths div:before { content:'+'; position:absolute; left:0; font-weight:800; }
+    .footer { position:absolute; bottom:8mm; left:12mm; right:12mm; display:flex; justify-content:space-between; font:500 7px 'DM Mono',monospace; color:var(--muted); border-top:1px solid #c8c5bc; padding-top:4px; }
+    .print { position:fixed; right:22px; top:22px; background:var(--ink); color:#fff; border:0; border-radius:20px; padding:11px 17px; font:700 13px Manrope; cursor:pointer; }
+    @page { size:A4; margin:0; }
+    @media print { body { background:white; } .sheet { margin:0; box-shadow:none; } .print { display:none; } }
+    @media screen and (max-width:760px) { .sheet { width:100%; min-height:auto; margin:0; padding:24px 20px 42px; } .top,.intro { grid-template-columns:44px 1.15fr .85fr; gap:8px; } .name { font-size:33px; } .hello h1 { font-size:43px; } .portrait,.portrait-fallback { height:135px; } .main { grid-template-columns:1fr; gap:0; } .footer { position:static; margin-top:10px; } .print { right:12px; top:12px; } }
+  </style>
+</head>
+<body>
+  <button class="print" onclick="window.print()">Save as PDF</button>
+  <main class="sheet">
+    <header class="top">
+      <div class="name">ADELEKE<br>MICHEAL<br>OGUNJIMI</div>
+      <div class="portrait-wrap">
+        <!-- Place the supplied headshot at public/cv/adeleke-ogunjimi.jpg to display it here. -->
+        <img class="portrait" src="adeleke-ogunjimi.jpg" alt="Adeleke Micheal Ogunjimi" onerror="this.src=''" />
+        <div class="portrait-fallback">AMO</div>
+      </div>
+      <div class="hello"><div class="arrow">↗</div><h1>HELLO<br>!</h1><p class="roles">Digital support · Graphic design<br>Virtual assistance · App testing<br>AI data annotation</p></div>
+    </header>
+    <div class="contact"><strong>CONTACT</strong><span>P: +234 708 211 1641</span><span>E: ogunjimiadeleke@gmail.com</span><span>A: Lagos, Nigeria</span></div>
+    <section class="intro"><div class="intro-label">PROFILE</div><p>Versatile and detail-oriented digital professional with <b>2+ years of hands-on experience</b> in graphic design, marketing support, virtual assistance, app testing, and AI data annotation. Skilled at producing thoughtful marketing assets, supporting digital operations, and completing technology-focused work with accuracy. Proficient in <b>CorelDRAW, Adobe Photoshop, Microsoft Excel</b>, and internet-based tools. Adaptable, dependable, and ready to contribute creative, administrative, digital, and technology skills to efficient business growth.</p></section>
+    <div class="main">
+      <section>
+        <div class="section"><h2 class="section-title">Experience</h2>
+          <article class="job"><div class="job-head"><h3>App Testing &amp; AI Data Annotation</h3><time>2026 — Present</time></div><div class="company">Independent digital projects</div><ul><li>Test applications and digital products to identify issues, usability concerns, and inconsistencies.</li><li>Perform AI data annotation and training-related tasks with a focus on accuracy and quality.</li><li>Review digital content against guidelines and provide clear, detailed feedback on results.</li><li>Adapt quickly to new platforms, tools, and task requirements.</li></ul></article>
+          <article class="job"><div class="job-head"><h3>Marketing Materials / Graphic Design Support</h3><time>2024 — 2025</time></div><div class="company">Cross Pest Control Agency</div><ul><li>Designed marketing and promotional materials to support business activities.</li><li>Used CorelDRAW and Adobe Photoshop to create clear, visually engaging content.</li><li>Presented products and services effectively while working to business requirements and deadlines.</li></ul></article>
+          <article class="job"><div class="job-head"><h3>Virtual Assistant — Marketing &amp; Sales</h3><time>2023 — 2024</time></div><div class="company">Donegigs</div><ul><li>Provided virtual assistance for marketing and sales activities, online tasks, communication, and research.</li><li>Supported day-to-day digital business processes and managed multiple responsibilities efficiently.</li></ul></article>
+          <article class="job"><div class="job-head"><h3>Digital / Graphic Design Support</h3><time>2019 — 2023</time></div><div class="company">Donegigs</div><ul><li>Created and edited visual materials using graphic-design software.</li><li>Supported online workflows requiring creativity, computer proficiency, and attention to detail.</li></ul></article>
+        </div>
+      </section>
+      <aside>
+        <div class="section"><h2 class="section-title">Education</h2><div class="education-item"><h3>National Diploma (ND), Computer Science</h3><p>Yaba College of Technology, Lagos</p></div></div>
+        <div class="section"><h2 class="section-title">Core Skills</h2><div class="pills"><span class="pill dark">Graphic Design</span><span class="pill dark">Virtual Assistance</span><span class="pill dark">App Testing</span><span class="pill dark">AI Data Annotation</span><span class="pill">Marketing Support</span><span class="pill">Visual Communication</span><span class="pill">Data Entry</span><span class="pill">Online Research</span><span class="pill">UX Feedback</span><span class="pill">Teamwork</span><span class="pill">Problem Solving</span><span class="pill">Time Management</span></div></div>
+        <div class="section"><h2 class="section-title">Technical</h2><div class="skill-group"><h3>Graphic design</h3><div class="pills"><span class="pill">CorelDRAW</span><span class="pill">Adobe Photoshop</span></div></div><div class="skill-group"><h3>Productivity</h3><div class="pills"><span class="pill">Microsoft Excel</span></div></div><div class="skill-group"><h3>Digital &amp; technology</h3><div class="pills"><span class="pill">Internet tools</span><span class="pill">Digital communication</span><span class="pill">App testing</span><span class="pill">AI training support</span></div></div></div>
+        <div class="section"><h2 class="section-title">Strengths</h2><div class="strengths"><div>Creative &amp; visually oriented</div><div>Fast learner &amp; adaptable</div><div>Strong attention to detail</div><div>Reliable &amp; organized</div><div>Clear communication</div><div>Independent worker</div><div>Technology confident</div><div>Deadline focused</div></div></div>
+        <div class="section"><h2 class="section-title">References</h2><p style="margin:0;font-size:8px;line-height:1.45">Available upon request.</p></div>
+      </aside>
+    </div>
+    <footer class="footer"><span>ADELEKE MICHEAL OGUNJIMI · CURRICULUM VITAE</span><span>2026</span></footer>
+  </main>
+</body>
+</html>
